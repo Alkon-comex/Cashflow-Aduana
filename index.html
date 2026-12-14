@@ -378,7 +378,7 @@ function loadGvizJsonpRaw(url){
     script.src = url;
     script.onerror = ()=>{ if(!done){ cleanup(); reject(new Error('No se pudo conectar con Google Sheets.')); } };
     document.head.appendChild(script);
-    setTimeout(()=>{ if(!done){ cleanup(); reject(new Error('Tiempo de espera agotado conectando con Google Sheets.')); } }, 20000);
+    setTimeout(()=>{ if(!done){ cleanup(); reject(new Error('Tiempo de espera agotado conectando con Google Sheets.')); } }, 120000);
   });
 }
 
