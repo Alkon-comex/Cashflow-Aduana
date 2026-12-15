@@ -322,7 +322,7 @@ const COUNTRIES = [
   {code:'UY', name:'Uruguay', sheetId:'18fHPhli2v4MOB3DMVMY1BY7pSmBjlZRliQvvkv18vCg', sheetGid:'399342286', fobAduanaCol:'FOB ADUANA', presupuestoCol:'PRESUPUESTO ADUANA + DESPACHANTE', pagoAduanaCol:'MES ADUANA'},
   {code:'CO', name:'Colombia', sheetId:'1QyQK6_9itUUqoghg7DvqHnPT3SpILlNaolSHzQO8f0o', sheetGid:'0', fobAduanaCol:'FOB ADUANA', presupuestoCol:'PRESUPUESTO ADUANA', pagoAduanaCol:'PAGO ADUANA'}
 ];
-const EXCLUDE_PRODUCT_TOKENS = ['CAJAS VACIAS','REPUESTOS','MUESTRAS'];
+const EXCLUDE_PRODUCT_TOKENS = ['MUESTRA','REPUESTO','SPARE PART','CAJA'];   // contiene, en producto o modelo
 // Valores de "mes de pago" que nunca se muestran (ni cuadro actual ni historial).
 const EXCLUDE_PAGO_LABELS = ['CANCELADO','COURIER'];
 const MES_ORDER = {ENERO:1,FEBRERO:2,MARZO:3,ABRIL:4,MAYO:5,JUNIO:6,JULIO:7,AGOSTO:8,SEPTIEMBRE:9,OCTUBRE:10,NOVIEMBRE:11,DICIEMBRE:12};
@@ -432,7 +432,7 @@ function parseGvizTable(headerTable, dataTable, country){
     const consignee = txt(get('CONSIGNEE'), '');
     if(!consignee) continue;
     const producto = txt(get('PRODUCTO'), '');
-    if(producto && EXCLUDE_PRODUCT_TOKENS.some(tok=>producto.toUpperCase().includes(tok))) continue;
+    const modeloX = txt(get('MODELO'), '').toUpperCase(); if(EXCLUDE_PRODUCT_TOKENS.some(tok=>producto.toUpperCase().includes(tok) || modeloX.includes(tok))) continue;
     const pago = parsePagoAduana(get(country.pagoAduanaCol));
     if(!pago) continue;
     if(pago.isMonth && pago.sortKey < MIN_PAGO_SORT_KEY) continue;
